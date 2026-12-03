@@ -7,7 +7,7 @@ import router from "./src/routes/index.js"
 import { StatusCodes } from 'http-status-codes';
 
 const app = express();
-const PORT = process.env.PORT;
+const port = process.env.PORT;
 
 app.use(express.json());
 
@@ -16,8 +16,8 @@ app.get('/',(req,res)=>{
 })
 
 
-app.listen(PORT,()=>{
-    console.log(`Server is running on port ${PORT}`)
+app.listen(port,()=>{
+    console.log(`Server is running on port ${port}`)
 })
 connectDb();
 
