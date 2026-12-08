@@ -1,6 +1,7 @@
 import dotenv from 'dotenv';
 dotenv.config();
 import { connectDb } from './src/database/db.js';
+import cors from "cors"
 
 import express from 'express';
 import router from "./src/routes/index.js"
@@ -10,7 +11,7 @@ const app = express();
 const port = process.env.PORT;
 
 app.use(express.json());
-
+app.use(cors())
 app.get('/',(req,res)=>{
     res.send('Hello World')
 })

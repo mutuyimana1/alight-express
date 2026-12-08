@@ -37,4 +37,27 @@ import cloudinary from "../utils/cloudinary.js";
  }  
 }
 
-export { uploadImage }
+const getAllImage = async (req,res)=>{
+    try {
+        const image = await Image.find()
+        if(!image){
+            return res.status(StatusCodes.NOT_FOUND).json({
+                success:false,
+                message: 'image not found'
+            })
+        }
+        return res.status(StatusCodes.OK).json({
+            success:true,
+            message:"Image successfully retrived",
+            image
+        })
+    } catch (error) {
+         return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+                success:false,
+                message: 'Fail to retrive images',
+                error
+            })
+    }
+}
+
+export { uploadImage,getAllImage }
