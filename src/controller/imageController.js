@@ -1,6 +1,8 @@
 import Image from "../models/imageModel.js";
 import { StatusCodes } from "http-status-codes";
 import cloudinary from "../utils/cloudinary.js";
+import {emailNotification} from "../utils/sendEmail.js"
+import User from "../models/userModel.js";
 
  const uploadImage = async(req,res)=>{
  try{
@@ -20,6 +22,15 @@ import cloudinary from "../utils/cloudinary.js";
             public_id:result.public_id,
             url:result.secure_url
         }
+    })
+
+    const users = await User.find()
+    if(!users){
+        return res.status(404).json({success:false,message:"user not found"})
+    }
+
+    users.map((user)=>{
+        emailNotification(user)
     })
 
     await image.save()

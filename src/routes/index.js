@@ -2,7 +2,7 @@ import express from "express"
 import authRouter from "./authRoute.js"
 import CategoryRouter from "./categoryRouter.js"
 import uploadImageRouter from "./uploadImageRouter.js"
-import sendEmail from "../utils/sendEmail.js"
+import {sendEmail} from "../utils/sendEmail.js"
 
 const router = express.Router()
 

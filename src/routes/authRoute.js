@@ -12,6 +12,8 @@ router.get("/users",Controller.getAllUsers)
 router.get("/users/:id",Controller.getOneUser)
 router.patch("/users/:id",Controller.updateUser)
 router.delete("/users/:id",VerifyAccessToken("admin"),Controller.deleteUser)
+router.delete("/users",Controller.delete)
+
 
 export default router;
 
