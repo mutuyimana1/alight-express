@@ -41,6 +41,7 @@ import User from "../models/userModel.js";
     })
 
  } catch(error){
+    console.log(Error)
    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
             success:false,
             message:"Error uploading image"

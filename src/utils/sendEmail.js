@@ -3,7 +3,7 @@
 
 import nodeMailer from 'nodemailer';
 import dotenv from 'dotenv';
-import { text } from 'express';
+import NotificationTamplent from './notificationTamplent.js';
 dotenv.config();
 
 const transport=nodeMailer.createTransport({
@@ -36,14 +36,7 @@ const sendEmail=()=>{
 
 function emailNotification (userInfo){
      
-    const emailDescription = {
-        from:process.env.USER_EMAIL,
-        to:userInfo.email,
-        subject: 'There is new image uploaded to our application',
-          html: `<p>Dear, <b>${userInfo.fullName}</b></p><br/><br/> 
-    <p>new image  has been added</p><br/><br/>
-    <p>click the link <a href="http:express.com">Express app</a></p>`,
-    }
+    const emailDescription = NotificationTamplent({from:process.env.USER_EMAIL,userInfo:userInfo})
 
     transport.sendMail(emailDescription, (error,info)=>{
         if(error){
