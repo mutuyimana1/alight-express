@@ -1,7 +1,13 @@
 import { StatusCodes } from "http-status-codes";
 import User from "../models/userModel.js";
 import {hashPassword,comparePassword} from "../utils/passwordUtils.js"
+import {forgotPasswordNotification} from "../utils/sendEmail.js"
 import jwt from "jsonwebtoken"
+import crypto from "crypto"
+import dontenv from "dotenv"
+import { userInfo } from "os";
+
+dontenv.config()
 
 
 class Controller{
@@ -143,6 +149,37 @@ class Controller{
         console.log(error)
         return res.status(500).json({success:false,message:"Failed to delete user",error:error.message})
     }
+   }
+
+   static forgotPassword = async (req,res)=>{
+  
+    try {
+        const user = await User.findOne({email:req.body.email})
+    if(!user){
+        return res.status(StatusCodes.NOT_FOUND).json({
+            success:false,
+            message:"Your email is not registed"
+        })
+    }
+   const resetToken = crypto.randomBytes(32).toString("hex")
+    const hashToken = crypto.createHash("sha256").update(resetToken).digest("hex")
+
+    user.passwordResetToken = hashToken
+    user.resetTokenExpiration = Date.now() + 15 * 60 * 1000
+
+    user.save()
+
+    const link = `${process.env.CLIENT_URL}/change-password/${resetToken}`
+
+     forgotPasswordNotification({userInfo:user,resetLink:link})
+     return res.status(StatusCodes.OK).json({
+        success:true,
+        message: "Email sent to change your password"
+     })
+    } catch (error) {
+         return res.status(500).json({success:false,message:"Try again",error:error.message})
+    }
+    
    }
  
 }

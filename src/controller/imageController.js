@@ -3,6 +3,7 @@ import { StatusCodes } from "http-status-codes";
 import cloudinary from "../utils/cloudinary.js";
 import {emailNotification} from "../utils/sendEmail.js"
 import User from "../models/userModel.js";
+import { Error } from "mongoose";
 
  const uploadImage = async(req,res)=>{
  try{

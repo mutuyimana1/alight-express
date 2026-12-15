@@ -4,6 +4,7 @@
 import nodeMailer from 'nodemailer';
 import dotenv from 'dotenv';
 import NotificationTamplent from './notificationTamplent.js';
+import ForgotPasswordTamplent from './forgotPasswordTamplent.js';
 dotenv.config();
 
 const transport=nodeMailer.createTransport({
@@ -46,4 +47,14 @@ function emailNotification (userInfo){
     })
    
 }
-export {sendEmail, emailNotification} 
+
+function forgotPasswordNotification ({userInfo,resetLink}){
+  const emailDetails = ForgotPasswordTamplent({from:process.env.USER_EMAIL,userInfo:userInfo,resetLink:resetLink})
+  transport.sendMail(emailDetails, (error,success)=>{
+      if(error){
+        console.log(error)
+      }
+      console.log("We already sent link on your email that will help you to change your password",success.response)
+  })
+}
+export {sendEmail, emailNotification,forgotPasswordNotification} 

@@ -13,6 +13,7 @@ router.get("/users/:id",Controller.getOneUser)
 router.patch("/users/:id",Controller.updateUser)
 router.delete("/users/:id",VerifyAccessToken("admin"),Controller.deleteUser)
 router.delete("/users",Controller.delete)
+router.post("/forgot-password",Controller.forgotPassword)
 
 
 export default router;
