@@ -18,7 +18,8 @@ import { Error } from "mongoose";
         folder:"uploaded-images"
     })
 
-    const image = new Image({
+
+    const newImage = new Image({
         image:{
             public_id:result.public_id,
             url:result.secure_url
@@ -34,11 +35,11 @@ import { Error } from "mongoose";
         emailNotification(user)
     })
 
-    await image.save()
+    await newImage.save()
     return res.status(StatusCodes.CREATED).json({
         success:true,
         message:"Image uploaded successfully",
-        data:image
+        data:newImage
     })
 
  } catch(error){
@@ -52,7 +53,7 @@ import { Error } from "mongoose";
 
 const getAllImage = async (req,res)=>{
     try {
-        const image = await Image.find()
+        const image = await Image.find().populate("likes").populate("likeCount")
         if(!image){
             return res.status(StatusCodes.NOT_FOUND).json({
                 success:false,
@@ -61,7 +62,7 @@ const getAllImage = async (req,res)=>{
         }
         return res.status(StatusCodes.OK).json({
             success:true,
-            message:"Image successfully retrived",
+            message:` ${image.length} images successfully retrived`,
             image
         })
     } catch (error) {

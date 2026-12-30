@@ -17,5 +17,21 @@ const imageSchema = new mongoose.Schema({
     }
 })
 
+imageSchema.virtual("likes", {
+    ref: "Like",
+    localField: "_id",
+    foreignField: "imageId"
+})
+
+imageSchema.virtual("likeCount",{
+    ref:"Like",
+    localField: "_id",
+    foreignField:"imageId",
+    count:true
+})
+
+imageSchema.set("toJSON", { virtuals: true })
+imageSchema.set("toObject", { virtuals: true })
+
 const Image = mongoose.model("Image",imageSchema)
 export default Image

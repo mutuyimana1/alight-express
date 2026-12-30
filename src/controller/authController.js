@@ -5,7 +5,6 @@ import {forgotPasswordNotification} from "../utils/sendEmail.js"
 import jwt from "jsonwebtoken"
 import crypto from "crypto"
 import dontenv from "dotenv"
-import { userInfo } from "os";
 
 dontenv.config()
 
@@ -180,6 +179,38 @@ class Controller{
          return res.status(500).json({success:false,message:"Try again",error:error.message})
     }
     
+   }
+
+   static changePassword = async (req,res) =>{
+const {newPassword} = req.body
+    const token = req.params.token
+     
+    const hashToken = crypto.createHash("sha256").update(token).digest("hex")
+
+    const user = await User.findOne({
+        passwordResetToken:hashToken,
+        resetTokenExpiration: { $gt: Date.now() }
+    })
+
+    if(!user){
+        return res.status(StatusCodes.BAD_REQUEST).json({
+            success:false,
+            message: 'Invalid token or expired token'
+        })
+    }
+
+    const encryptedPassword = await hashPassword(newPassword)
+
+    user.password = encryptedPassword
+    user.passwordResetToken = null
+    user.resetTokenExpiration = null
+
+     await user.save()
+    return res.status(StatusCodes.OK).json({
+        success:true,
+        message: 'Password successfuly changed',
+        user
+    })
    }
  
 }
